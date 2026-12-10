@@ -1,0 +1,1485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4f0">
+<title>Lovebug Delivery Service ♡</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mali:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #FFF4F0;
+  --blush: #F9C6CF;
+  --pink: #F28CA3;
+  --cherry: #D94F70;
+  --berry: #8E354F;
+  --white: #FFFFFF;
+  --soft: #FFE4E8;
+  --shadow: 0 12px 35px rgba(142,53,79,.10);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--cream);
+  color: var(--berry);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--berry);
+  outline-offset: 4px;
+}
+
+h1, h2, h3 {
+  font-family: 'Fredoka', sans-serif;
+}
+
+.script {
+  font-family: 'Mali', cursive;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 28px 18px 50px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: fadeIn .55s ease both;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+@keyframes wiggle {
+  0%,100% { transform: rotate(0); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes fly {
+  0% { transform: translate(0,0) rotate(0); }
+  50% { transform: translate(8px,-13px) rotate(8deg); }
+  100% { transform: translate(0,0) rotate(0); }
+}
+
+@keyframes heartFloat {
+  from { transform: translateY(0) scale(.7); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: translateY(-130px) scale(1.2); opacity: 0; }
+}
+
+@keyframes pop {
+  0% { transform: scale(.5); opacity: 0; }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes ribbon {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12) rotate(5deg); }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* HEADER */
+
+.topbar {
+  position: fixed;
+  z-index: 20;
+  top: 14px;
+  left: 0;
+  right: 0;
+  padding: 0 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.brand {
+  background: white;
+  border: 1px solid #F6D4D9;
+  border-radius: 30px;
+  padding: 9px 15px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 13px;
+  box-shadow: var(--shadow);
+}
+
+.music-btn {
+  pointer-events: auto;
+  border-radius: 30px;
+  background: white;
+  color: var(--cherry);
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: 12px;
+  box-shadow: var(--shadow);
+}
+
+.music-btn.playing {
+  background: var(--cherry);
+  color: white;
+}
+
+/* COMMON */
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--cherry);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.heading {
+  font-size: clamp(32px, 8vw, 53px);
+  line-height: 1.08;
+  color: var(--berry);
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  max-width: 330px;
+  color: #A36A78;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 auto;
+}
+
+.primary-btn {
+  background: var(--cherry);
+  color: white;
+  border-radius: 30px;
+  padding: 14px 27px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+  box-shadow: 0 6px 0 #AC3D5A;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 #AC3D5A;
+}
+
+.primary-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #AC3D5A;
+}
+
+.secondary-btn {
+  background: white;
+  color: var(--cherry);
+  border: 1.5px solid var(--blush);
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-weight: 900;
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  padding: 24px;
+  border-radius: 25px;
+  background: white;
+  border: 1px solid #F8D9DE;
+  box-shadow: var(--shadow);
+}
+
+.section-gap {
+  margin-top: 24px;
+}
+
+.tiny-note {
+  font-size: 11px;
+  color: #B17D89;
+  margin-top: 16px;
+}
+
+/* LOVEBUG SVG */
+
+.bug-wrap {
+  width: min(230px, 65vw);
+  margin: 12px auto 22px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.lovebug {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bug-wrap:hover {
+  animation: wiggle .5s ease;
+}
+
+.bug-wing {
+  transform-origin: center;
+  animation: fly 1.2s ease-in-out infinite;
+}
+
+/* FLOATING DECORATIONS */
+
+.decor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .6;
+  animation: float 4s ease-in-out infinite;
+}
+
+.decor.one { top: 20%; left: 7%; font-size: 22px; }
+.decor.two { top: 33%; right: 8%; font-size: 18px; animation-delay: .8s; }
+.decor.three { bottom: 17%; left: 10%; font-size: 17px; animation-delay: 1.5s; }
+.decor.four { bottom: 25%; right: 9%; font-size: 24px; animation-delay: .5s; }
+
+/* WELCOME */
+
+.welcome-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+}
+
+.stamp {
+  display: inline-block;
+  padding: 7px 14px;
+  background: #FFE1E6;
+  color: var(--cherry);
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  transform: rotate(-3deg);
+  margin-bottom: 18px;
+}
+
+/* ARRIVAL */
+
+.parcel {
+  position: relative;
+  width: 175px;
+  height: 150px;
+  margin: 30px auto;
+  background: #E9A57D;
+  border-radius: 12px 12px 18px 18px;
+  box-shadow: 0 12px 0 #C98562, 0 20px 30px #8E354F20;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.parcel:hover {
+  transform: translateY(-8px) rotate(-2deg);
+}
+
+.parcel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 32px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: #F6D0A5;
+}
+
+.parcel::after {
+  content: "♡";
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 31px;
+  color: var(--cherry);
+  z-index: 2;
+}
+
+.parcel-ribbon {
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 35px;
+  background: var(--pink);
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.parcel-ribbon::before,
+.parcel-ribbon::after {
+  content: "";
+  position: absolute;
+  top: 17px;
+  width: 30px;
+  height: 25px;
+  background: var(--cherry);
+}
+
+.parcel-ribbon::before {
+  left: 8px;
+  transform: rotate(35deg);
+}
+
+.parcel-ribbon::after {
+  right: 8px;
+  transform: rotate(-35deg);
+}
+
+.parcel.opening {
+  animation: wiggle .4s ease 2;
+}
+
+/* SURPRISES */
+
+.content-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 490px;
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.gift-card {
+  background: white;
+  border: 1px solid #F5D4DB;
+  border-radius: 19px;
+  padding: 15px 8px;
+  min-width: 0;
+  box-shadow: var(--shadow);
+  transition: .25s;
+  color: var(--berry);
+}
+
+.gift-card:hover {
+  transform: translateY(-6px) rotate(-2deg);
+}
+
+.gift-icon {
+  font-size: 33px;
+  display: block;
+  margin-bottom: 9px;
+}
+
+.gift-card strong {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 13px;
+  display: block;
+}
+
+.gift-card small {
+  display: block;
+  font-size: 10px;
+  margin-top: 5px;
+  color: #B17D89;
+}
+
+.gift-card.opened {
+  background: #FFE8EC;
+  border-color: var(--pink);
+}
+
+.stamp-row {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.mini-stamp {
+  width: 35px;
+  height: 35px;
+  border: 1px dashed #DFA6B2;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #DFA6B2;
+  font-size: 16px;
+  transition: .3s;
+}
+
+.mini-stamp.collected {
+  background: var(--pink);
+  border-style: solid;
+  color: white;
+  transform: rotate(-8deg);
+}
+
+/* LOVE METER */
+
+.meter-card {
+  margin-top: 20px;
+  background: #FFF0F3;
+  border: 1px solid #F5D1DA;
+  border-radius: 23px;
+  padding: 23px 18px;
+}
+
+.meter-track {
+  background: white;
+  height: 19px;
+  width: 100%;
+  border-radius: 30px;
+  padding: 3px;
+  margin: 16px 0 10px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 30px;
+  background: linear-gradient(90deg,#F6A1B5,#D94F70);
+  transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+.meter-number {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 38px;
+  color: var(--cherry);
+}
+
+/* FORTUNE COOKIE */
+
+.cookie {
+  display: inline-block;
+  font-size: 55px;
+  margin: 8px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.cookie:hover {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+.message-box {
+  background: white;
+  border: 1px dashed #E8A9B8;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 14px;
+  font-family: 'Mali', cursive;
+  font-size: 13px;
+  line-height: 1.8;
+  display: none;
+  animation: pop .4s ease;
+}
+
+.message-box.show {
+  display: block;
+}
+
+/* SCRATCH CARD */
+
+.scratch-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 290px;
+  height: 115px;
+  margin: 16px auto 8px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FFE0E6;
+  border: 1px solid #F0B6C2;
+}
+
+.scratch-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 15px;
+  font-family: 'Mali', cursive;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--berry);
+}
+
+#scratchCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* LETTER */
+
+.envelope {
+  width: 220px;
+  height: 150px;
+  background: #F4B6C3;
+  margin: 35px auto;
+  position: relative;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 9px 0 #E59CAB;
+  transition: .3s;
+}
+
+.envelope:hover {
+  transform: translateY(-5px);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-top: 90px solid #FCE0E5;
+  z-index: 2;
+}
+
+.envelope::after {
+  content: "♥";
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 32px;
+  color: var(--cherry);
+  z-index: 3;
+}
+
+.letter-paper {
+  display: none;
+  max-width: 390px;
+  margin: 20px auto;
+  padding: 27px;
+  background: #FFFCF8;
+  border: 1px solid #F4D6D3;
+  border-radius: 8px;
+  text-align: left;
+  line-height: 2;
+  font-family: 'Mali', cursive;
+  font-size: 13px;
+  box-shadow: var(--shadow);
+  animation: pop .5s ease;
+}
+
+.letter-paper.show {
+  display: block;
+}
+
+/* RECEIPT */
+
+.receipt {
+  width: 100%;
+  max-width: 370px;
+  background: #FFFCF8;
+  padding: 25px;
+  border: 2px dashed #E7B5B9;
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+  text-align: left;
+  transform: rotate(-1deg);
+}
+
+.receipt h2 {
+  text-align: center;
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.receipt-line {
+  border-top: 1px dashed #DDA9AE;
+  margin: 15px 0;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  margin: 12px 0;
+}
+
+.receipt-row strong {
+  text-align: right;
+}
+
+.receipt-footer {
+  text-align: center;
+  font-family: 'Mali', cursive;
+  font-size: 13px;
+  margin-top: 17px;
+}
+
+/* MODAL */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #54253275;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 340px;
+  padding: 30px 22px;
+  background: var(--cream);
+  border-radius: 25px;
+  text-align: center;
+  position: relative;
+  animation: pop .35s ease;
+}
+
+.modal-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.modal-content h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  font-family: 'Mali', cursive;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #A36A78;
+}
+
+.close-modal {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: transparent;
+  color: var(--cherry);
+  font-size: 23px;
+}
+
+/* HEART PARTICLES */
+
+.particle {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  animation: heartFloat 1.5s ease forwards;
+  font-size: 21px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 380px) {
+  .gift-grid { gap: 6px; }
+  .gift-card { padding: 12px 5px; }
+  .gift-card strong { font-size: 11px; }
+  .heading { font-size: 34px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+  <div class="topbar">
+    <div class="brand">🐞 LOVEBUG DELIVERY</div>
+    <button class="music-btn" id="musicToggle" onclick="toggleMusic()">
+      ♫ MUSIC OFF
+    </button>
+  </div>
+
+  <audio id="bgMusic" src="hi.m4a" loop preload="auto"></audio>
+
+  <div class="decor one">♡</div>
+  <div class="decor two">✿</div>
+  <div class="decor three">♥</div>
+  <div class="decor four">♡</div>
+
+  <!-- LOVEBUG ILLUSTRATION -->
+  <svg id="lovebugArt" style="position:absolute;width:0;height:0" aria-hidden="true">
+    <symbol id="bug" viewBox="0 0 240 220">
+      <!-- antenna -->
+      <path d="M105 55 Q85 20 65 35" fill="none" stroke="#713D46" stroke-width="5" stroke-linecap="round"/>
+      <path d="M135 55 Q155 20 175 35" fill="none" stroke="#713D46" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="63" cy="33" r="7" fill="#F28CA3"/>
+      <circle cx="177" cy="33" r="7" fill="#F28CA3"/>
+
+      <!-- wings -->
+      <ellipse class="bug-wing" cx="67" cy="105" rx="37" ry="48" fill="#F9C6CF" transform="rotate(-25 67 105)"/>
+      <ellipse class="bug-wing" cx="173" cy="105" rx="37" ry="48" fill="#F9C6CF" transform="rotate(25 173 105)"/>
+
+      <!-- body -->
+      <ellipse cx="120" cy="126" rx="61" ry="68" fill="#D94F70" stroke="#8E354F" stroke-width="4"/>
+      <path d="M120 60 V190" stroke="#8E354F" stroke-width="4"/>
+
+      <!-- spots -->
+      <circle cx="87" cy="102" r="9" fill="#8E354F"/>
+      <circle cx="102" cy="151" r="10" fill="#8E354F"/>
+      <circle cx="153" cy="102" r="9" fill="#8E354F"/>
+      <circle cx="138" cy="151" r="10" fill="#8E354F"/>
+
+      <!-- head -->
+      <circle cx="120" cy="61" r="37" fill="#4D303B"/>
+
+      <!-- face -->
+      <circle cx="107" cy="61" r="4.5" fill="white"/>
+      <circle cx="133" cy="61" r="4.5" fill="white"/>
+      <circle cx="107" cy="61" r="2" fill="#4D303B"/>
+      <circle cx="133" cy="61" r="2" fill="#4D303B"/>
+      <path d="M113 76 Q120 84 127 76" fill="none" stroke="#F9C6CF" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="94" cy="74" rx="8" ry="5" fill="#F28CA3"/>
+      <ellipse cx="146" cy="74" rx="8" ry="5" fill="#F28CA3"/>
+
+      <!-- tiny heart -->
+      <path d="M120 119 C105 105 94 124 120 143 C146 124 135 105 120 119" fill="#FFF4F0"/>
+    </symbol>
+  </svg>
+
+  <!-- SCREEN 1: WELCOME -->
+  <section class="screen active" id="welcome">
+    <div class="welcome-content">
+      <div class="stamp">✦ SPECIAL DELIVERY ✦</div>
+
+      <div class="bug-wrap">
+        <svg class="lovebug" viewBox="0 0 240 220">
+          <use href="#bug"/>
+        </svg>
+      </div>
+
+      <p class="eyebrow">LOVEBUG POST OFFICE PRESENTS</p>
+      <h1 class="heading">Oh, look!<br>You've got mail!</h1>
+      <p class="subtitle">
+        A tiny little lovebug has something special to deliver.
+        I wonder what could it be?
+      </p>
+
+      <div style="margin-top:30px">
+        <button class="primary-btn" onclick="startDelivery()">
+          OPEN YOUR DELIVERY ♡
+        </button>
+      </div>
+
+      <p class="tiny-note">Made with a little bit of love and lots of hearts.</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: ARRIVAL -->
+  <section class="screen" id="arrival">
+    <div class="content-wrap">
+      <p class="eyebrow">DELIVERY NOTIFICATION #001</p>
+      <h1 class="heading">Your package<br>has arrived!</h1>
+      <p class="subtitle">Please tap your package to see what's waiting inside.</p>
+
+      <div class="bug-wrap" style="width:155px">
+        <svg class="lovebug" viewBox="0 0 240 220">
+          <use href="#bug"/>
+        </svg>
+      </div>
+
+      <div class="parcel" id="parcel" onclick="openPackage()" role="button" tabindex="0" aria-label="Open your package">
+        <div class="parcel-ribbon" id="parcelRibbon"></div>
+      </div>
+
+      <p class="script" style="font-size:13px">Handle with extra love! ♡</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: SURPRISES -->
+  <section class="screen" id="surprises">
+    <div class="content-wrap">
+      <p class="eyebrow">PACKAGE CONTENTS · 03 ITEMS</p>
+      <h1 class="heading">A little box<br>of surprises!</h1>
+      <p class="subtitle">Three tiny gifts, specially packed with affection.</p>
+
+      <div class="stamp-row" aria-label="Collected gift stamps">
+        <div class="mini-stamp" id="stamp1">♡</div>
+        <div class="mini-stamp" id="stamp2">♡</div>
+        <div class="mini-stamp" id="stamp3">♡</div>
+      </div>
+
+      <div class="gift-grid">
+        <button class="gift-card" id="gift1" onclick="openGift(1)">
+          <span class="gift-icon">💌</span>
+          <strong>Love Notes</strong>
+          <small>Tap to open</small>
+        </button>
+
+        <button class="gift-card" id="gift2" onclick="openGift(2)">
+          <span class="gift-icon">🎀</span>
+          <strong>Little Reminders</strong>
+          <small>Tap to open</small>
+        </button>
+
+        <button class="gift-card" id="gift3" onclick="openGift(3)">
+          <span class="gift-icon">💝</span>
+          <strong>Sweet Memories</strong>
+          <small>Tap to open</small>
+        </button>
+      </div>
+
+      <!-- LOVE METER -->
+      <div class="meter-card">
+        <p class="eyebrow">OFFICIAL LOVE MEASUREMENT</p>
+        <h2 style="font-size:24px">How loved are you?</h2>
+        <p class="subtitle" style="font-size:12px">Let's measure your daily dose of affection.</p>
+
+        <div class="meter-track">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+
+        <div class="meter-number" id="meterNumber">0%</div>
+        <p id="meterText" class="tiny-note">Our love detector is ready!</p>
+
+        <button class="primary-btn" id="meterBtn" onclick="fillMeter()" style="margin-top:16px;font-size:14px">
+          MEASURE MY LOVE ♡
+        </button>
+      </div>
+
+      <!-- FORTUNE COOKIE -->
+      <div class="card section-gap">
+        <p class="eyebrow">A LITTLE FORTUNE FOR YOU</p>
+        <h2 style="font-size:24px">Love Fortune Cookie</h2>
+        <p class="subtitle" style="font-size:12px">Crack it open. There's a little message waiting.</p>
+
+        <div class="cookie" onclick="openCookie()" role="button" tabindex="0" aria-label="Open fortune cookie">🥠</div>
+
+        <div class="message-box" id="fortuneMessage"></div>
+        <button class="secondary-btn" onclick="openCookie()">CRACK MY COOKIE ♡</button>
+      </div>
+
+      <!-- SCRATCH CARD -->
+      <div class="card section-gap">
+        <p class="eyebrow">SECRET MESSAGE DETECTED</p>
+        <h2 style="font-size:24px">Scratch to reveal!</h2>
+        <p class="subtitle" style="font-size:12px">There's something hiding underneath. Rub the card!</p>
+
+        <div class="scratch-wrap">
+          <div class="scratch-message">
+            You're someone's favorite notification. ♡
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+        <p class="tiny-note">Use your finger or mouse to scratch.</p>
+      </div>
+
+      <button class="primary-btn section-gap" onclick="goTo('letter')">
+        ONE MORE SURPRISE →
+      </button>
+
+      <p class="tiny-note">You've collected <span id="stampCount">0</span> / 3 gift stamps.</p>
+    </div>
+  </section>
+
+
+  <!-- SCREEN 4: LETTER -->
+  <section class="screen" id="letter">
+    <div class="content-wrap">
+      <p class="eyebrow">FINAL PACKAGE CONTENT</p>
+      <h1 class="heading">A little letter<br>for you...</h1>
+      <p class="subtitle">Looks like there's one last thing hiding in this delivery.</p>
+
+      <div class="envelope" id="envelope" onclick="openLetter()" role="button" tabindex="0" aria-label="Open your letter"></div>
+
+      <p class="script" id="envelopeHint" style="font-size:13px">Tap the envelope to open it! ♡</p>
+
+      <div class="letter-paper" id="letterPaper">
+        <h2 style="color:#D94F70;font-size:22px;margin-bottom:15px">To My Sweetheart ♡</h2>
+
+        <p>
+          Just a tiny reminder that I love you so, so much.
+          I hope you never have to question how much you mean to me.
+        </p>
+
+        <br>
+
+        <p>
+          And please don’t be mad at me for too long, okay?
+          I might not always find the right words, but I hope you know
+          that making you happy is something I always want to do.
+        </p>
+
+        <br>
+
+        <p>
+          You’re still my favorite notification, my favorite person
+          to talk to, and someone I never want to make feel unloved.
+        </p>
+
+        <br>
+
+        <p>
+          So whenever you miss me, feel upset, or need a little
+          reassurance, come back to this little note.
+          I love you, silly. More than this tiny delivery could ever say.
+        </p>
+
+        <br>
+
+        <p style="text-align:right;color:#D94F70">
+          With all my love,<br>
+          Mada. ♡
+        </p>
+      </div>
+
+      <button class="primary-btn" id="letterContinue" onclick="goTo('receipt')" style="display:none;margin-top:24px">
+        FINISH DELIVERY ♡
+      </button>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: RECEIPT -->
+  <section class="screen" id="receipt">
+    <div class="content-wrap">
+      <div class="bug-wrap" style="width:145px">
+        <svg class="lovebug" viewBox="0 0 240 220">
+          <use href="#bug"/>
+        </svg>
+      </div>
+
+      <p class="eyebrow">MISSION ACCOMPLISHED</p>
+      <h1 class="heading">Delivery<br>completed!</h1>
+      <p class="subtitle" style="margin-bottom:25px">Your little package of affection has been successfully delivered.</p>
+
+      <div class="receipt">
+        <h2>LOVEBUG DELIVERY</h2>
+        <p style="font-size:10px;text-align:center;letter-spacing:2px">OFFICIAL DELIVERY RECEIPT</p>
+
+        <div class="receipt-line"></div>
+
+        <div class="receipt-row">
+          <span>DELIVERY STATUS</span>
+          <strong style="color:#D94F70">SUCCESSFUL ✓</strong>
+        </div>
+
+        <div class="receipt-row">
+          <span>PACKAGE CONTENT</span>
+          <strong>100% PURE AFFECTION</strong>
+        </div>
+
+        <div class="receipt-row">
+          <span>LOVE METER</span>
+          <strong>OFF THE CHARTS ♡</strong>
+        </div>
+
+        <div class="receipt-row">
+          <span>EXPIRATION DATE</span>
+          <strong>NEVER!</strong>
+        </div>
+
+        <div class="receipt-line"></div>
+
+        <div class="receipt-footer">
+          Thank you for receiving!<br>
+          We hope this made your day sweeter.
+          <br><br>
+          🐞 ♡ 🐞
+        </div>
+      </div>
+
+      <button class="secondary-btn" onclick="replay()" style="margin-top:30px">
+        ↻ REPLAY DELIVERY
+      </button>
+
+      <p class="tiny-note">Lovebug Delivery Service · Always delivering smiles.</p>
+    </div>
+  </section>
+
+  <!-- GIFT MODAL -->
+  <div class="modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeGift()" aria-label="Close">×</button>
+      <div class="modal-icon" id="modalIcon">💌</div>
+      <h2 id="modalTitle">A little gift!</h2>
+      <p id="modalText"></p>
+      <button class="primary-btn" onclick="closeGift()" style="margin-top:22px;font-size:14px">
+        HOW SWEET! ♡
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ==================================
+   LOVEBUG DELIVERY SERVICE
+   Main JavaScript
+================================== */
+
+const audio = document.getElementById('bgMusic');
+const musicButton = document.getElementById('musicToggle');
+
+let musicPlaying = false;
+let meterValue = 0;
+let openedGifts = [];
+let cookieIndex = 0;
+let letterOpened = false;
+
+const fortunes = [
+  "Somewhere in the world, someone is smiling because you exist. ♡",
+  "You deserve a love that feels like your favorite song.",
+  "A little happiness is on its way to you. Keep your heart open!",
+  "You are somebody's favorite little plot twist.",
+  "May you always find a reason to smile, even on ordinary days.",
+  "You're a whole bouquet of lovely things. Never forget that!",
+  "The universe could use a little more of your sweetness. ♡"
+];
+
+const giftData = {
+  1: {
+    icon: "💌",
+    title: "A Little Love Note",
+    text: "If affection were a language, I hope you would always find yourself surrounded by beautiful words. You deserve every single one of them. ♡"
+  },
+  2: {
+    icon: "🎀",
+    title: "Little Reminders",
+    text: "Remember to smile, take little breaks, enjoy your favorite things, and never underestimate how wonderful you are. You're doing just fine!"
+  },
+  3: {
+    icon: "💝",
+    title: "A Pocket Full of Love",
+    text: "Consider this your tiny collection of virtual hugs, warm wishes, forehead kisses, and all the little things that make a day feel brighter."
+  }
+};
+
+/* SCREEN NAVIGATION */
+
+function goTo(screenId) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  const target = document.getElementById(screenId);
+  target.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (screenId === 'surprises') {
+    setTimeout(initScratchCard, 250);
+  }
+
+  if (screenId === 'receipt') {
+    makeHearts(12);
+  }
+}
+
+/* MUSIC */
+
+async function toggleMusic() {
+  if (musicPlaying) {
+    audio.pause();
+    musicPlaying = false;
+    musicButton.textContent = '♫ MUSIC OFF';
+    musicButton.classList.remove('playing');
+  } else {
+    try {
+      await audio.play();
+      musicPlaying = true;
+      musicButton.textContent = '♫ MUSIC ON';
+      musicButton.classList.add('playing');
+    } catch (error) {
+      musicButton.textContent = '♫ TRY AGAIN';
+    }
+  }
+}
+
+async function startDelivery() {
+  // The first user interaction allows music playback.
+  try {
+    await audio.play();
+    musicPlaying = true;
+    musicButton.textContent = '♫ MUSIC ON';
+    musicButton.classList.add('playing');
+  } catch (error) {
+    musicPlaying = false;
+  }
+
+  makeHearts(7);
+  goTo('arrival');
+}
+
+/* PACKAGE */
+
+function openPackage() {
+  const parcel = document.getElementById('parcel');
+  const ribbon = document.getElementById('parcelRibbon');
+
+  parcel.classList.add('opening');
+  ribbon.style.animation = 'ribbon .5s ease forwards';
+
+  makeHearts(15);
+
+  setTimeout(() => {
+    goTo('surprises');
+    ribbon.style.animation = '';
+  }, 750);
+}
+
+/* GIFTS */
+
+function openGift(id) {
+  const data = giftData[id];
+  const card = document.getElementById('gift' + id);
+  const stamp = document.getElementById('stamp' + id);
+
+  document.getElementById('modalIcon').textContent = data.icon;
+  document.getElementById('modalTitle').textContent = data.title;
+  document.getElementById('modalText').textContent = data.text;
+
+  document.getElementById('giftModal').classList.add('show');
+
+  if (!openedGifts.includes(id)) {
+    openedGifts.push(id);
+    card.classList.add('opened');
+    card.querySelector('small').textContent = 'Opened ✓';
+    stamp.classList.add('collected');
+    stamp.textContent = '♥';
+    updateStampCount();
+    makeHearts(5);
+  }
+}
+
+function closeGift() {
+  document.getElementById('giftModal').classList.remove('show');
+}
+
+function closeModalOutside(event) {
+  if (event.target.id === 'giftModal') closeGift();
+}
+
+function updateStampCount() {
+  document.getElementById('stampCount').textContent = openedGifts.length;
+}
+
+/* LOVE METER */
+
+function fillMeter() {
+  if (meterValue >= 100) {
+    document.getElementById('meterText').textContent =
+      "LOVE OVERFLOW! Our little detector has officially given up. ♡";
+    return;
+  }
+
+  meterValue = Math.min(100, meterValue + 20);
+
+  document.getElementById('meterFill').style.width = meterValue + '%';
+  document.getElementById('meterNumber').textContent = meterValue + '%';
+
+  const meterMessages = {
+    20: "A little sprinkle of affection!",
+    40: "Aww, that's getting warmer!",
+    60: "Someone is feeling extra loved!",
+    80: "WARNING: TOO MUCH CUTENESS!",
+    100: "LOVE OVERFLOW! Our detector can't handle this!"
+  };
+
+  document.getElementById('meterText').textContent =
+    meterMessages[meterValue];
+
+  if (meterValue === 100) {
+    makeHearts(22);
+    document.getElementById('meterBtn').textContent = 'MAXIMUM LOVE! ♥';
+  }
+}
+
+/* FORTUNE COOKIE */
+
+function openCookie() {
+  const box = document.getElementById('fortuneMessage');
+
+  const randomIndex = Math.floor(Math.random() * fortunes.length);
+  let selected = randomIndex;
+
+  // Avoid repeating the immediately previous message.
+  if (fortunes.length > 1 && selected === cookieIndex) {
+    selected = (selected + 1) % fortunes.length;
+  }
+
+  cookieIndex = selected;
+
+  box.textContent = fortunes[selected];
+  box.classList.remove('show');
+
+  void box.offsetWidth;
+  box.classList.add('show');
+
+  makeHearts(3);
+}
+
+/* SCRATCH CARD */
+
+let scratchReady = false;
+
+function initScratchCard() {
+  const canvas = document.getElementById('scratchCanvas');
+  if (!canvas || scratchReady) return;
+
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const gradient = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+  gradient.addColorStop(0, '#E9A0B1');
+  gradient.addColorStop(1, '#D94F70');
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, rect.width, rect.height);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = 'bold 15px Nunito';
+  ctx.textAlign = 'center';
+  ctx.fillText('♡ SCRATCH HERE ♡', rect.width / 2, rect.height / 2 + 5);
+
+  ctx.globalCompositeOperation = 'destination-out';
+
+  let scratching = false;
+
+  function scratch(e) {
+    if (!scratching) return;
+
+    const bounds = canvas.getBoundingClientRect();
+    const x = e.clientX - bounds.left;
+    const y = e.clientY - bounds.top;
+
+    ctx.beginPath();
+    ctx.arc(x, y, 17, 0, Math.PI * 2);
+    ctx.fill();
+
+    checkScratch();
+  }
+
+  function checkScratch() {
+    const pixels = ctx.getImageData(
+      0, 0, canvas.width, canvas.height
+    ).data;
+
+    let cleared = 0;
+    const step = 32;
+
+    for (let i = 3; i < pixels.length; i += 4 * step) {
+      if (pixels[i] < 50) cleared++;
+    }
+
+    const total = pixels.length / (4 * step);
+
+    if (cleared / total > 0.4) {
+      canvas.style.transition = 'opacity .5s';
+      canvas.style.opacity = '0';
+
+      setTimeout(() => {
+        canvas.style.display = 'none';
+        makeHearts(12);
+      }, 550);
+    }
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    scratching = true;
+    canvas.setPointerCapture(e.pointerId);
+    scratch(e);
+  });
+
+  canvas.addEventListener('pointermove', scratch);
+
+  canvas.addEventListener('pointerup', () => {
+    scratching = false;
+  });
+
+  canvas.addEventListener('pointercancel', () => {
+    scratching = false;
+  });
+
+  scratchReady = true;
+}
+
+/* LETTER */
+
+function openLetter() {
+  if (letterOpened) return;
+
+  letterOpened = true;
+
+  document.getElementById('envelope').style.transform =
+    'translateY(-15px) scale(.8)';
+
+  document.getElementById('envelope').style.opacity = '0.35';
+
+  document.getElementById('letterPaper').classList.add('show');
+  document.getElementById('envelopeHint').textContent =
+    "A little something, just for you. ♡";
+
+  document.getElementById('letterContinue').style.display =
+    'inline-block';
+
+  makeHearts(10);
+}
+
+/* HEART PARTICLES */
+
+function makeHearts(amount = 5) {
+  const symbols = ['♡','♥','💕','💗','✿'];
+
+  for (let i = 0; i < amount; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'particle';
+    heart.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = (15 + Math.random() * 70) + 'vw';
+    heart.style.top = (45 + Math.random() * 35) + 'vh';
+    heart.style.animationDelay = (Math.random() * .4) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1900);
+  }
+}
+
+/* REPLAY */
+
+function replay() {
+  // Reset gift progress.
+  openedGifts = [];
+  meterValue = 0;
+  cookieIndex = 0;
+  letterOpened = false;
+  scratchReady = false;
+
+  // Reset stamps.
+  for (let i = 1; i <= 3; i++) {
+    const stamp = document.getElementById('stamp' + i);
+    const gift = document.getElementById('gift' + i);
+
+    stamp.classList.remove('collected');
+    stamp.textContent = '♡';
+
+    gift.classList.remove('opened');
+    gift.querySelector('small').textContent = 'Tap to open';
+  }
+
+  // Reset meter.
+  document.getElementById('meterFill').style.width = '0%';
+  document.getElementById('meterNumber').textContent = '0%';
+  document.getElementById('meterText').textContent =
+    'Our love detector is ready!';
+  document.getElementById('meterBtn').textContent =
+    'MEASURE MY LOVE ♡';
+
+  // Reset fortune.
+  document.getElementById('fortuneMessage').classList.remove('show');
+
+  // Reset scratch card.
+  const canvas = document.getElementById('scratchCanvas');
+  canvas.style.display = 'block';
+  canvas.style.opacity = '1';
+
+  // Reset letter.
+  document.getElementById('envelope').style.transform = '';
+  document.getElementById('envelope').style.opacity = '1';
+  document.getElementById('letterPaper').classList.remove('show');
+  document.getElementById('letterContinue').style.display = 'none';
+  document.getElementById('envelopeHint').textContent =
+    'Tap the envelope to open it! ♡';
+
+  // Reset parcel.
+  document.getElementById('parcelRibbon').style.animation = '';
+  document.getElementById('parcel').classList.remove('opening');
+
+  updateStampCount();
+  goTo('welcome');
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+document.getElementById('parcel').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    openPackage();
+  }
+});
+
+document.getElementById('envelope').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    openLetter();
+  }
+});
+
+document.getElementById('parcel').setAttribute('role', 'button');
+document.getElementById('envelope').setAttribute('role', 'button');
+
+</script>
+</body>
+</html>
